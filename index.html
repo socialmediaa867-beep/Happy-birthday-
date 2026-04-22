@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* البداية */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    z-index: 10;
+    animation: fadeOut 3s forwards 2s;
+}
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* القفل */
+#lock {
+    position: absolute;
+    width: 100%;
+    top: 28%;
+}
+
+.pass-box {
+    border: 2px solid white;
+    padding: 25px;
+    display: inline-block;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+}
+
+input {
+    padding: 12px;
+    border-radius: 15px;
+    border: 2px solid #ff4d6d;
+    text-align: center;
+    outline: none;
+    background: #ffe6ef;
+    width: 180px;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 15px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+    background: #ff4d6d;
+    color: white;
+}
+
+/* الصفحات */
+.page {
+    display: none;
+    padding-top: 120px;
+    font-size: 20px;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.9;
+}
+.active { display: block; }
+
+.typing {
+    border-right: 2px solid white;
+    white-space: pre-line;
+}
+
+/* خلفية */
+.heart-bg, .star {
+    position: fixed;
+    top: -10px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+
+</head>
+<body>
+
+<div id="intro">Welcome</div>
+
+<!-- القفل -->
+<div id="lock">
+    <div class="pass-box">
+        <h2>🔒 دخول</h2>
+        <p>اكتب الباسورد</p>
+        <input type="password" id="pass">
+        <br>
+        <button onclick="checkPass()">دخول</button>
+        <div style="margin-top:10px;">Hint: انتي ايش بالنسبة لي؟</div>
+    </div>
+</div>
+
+<!-- الصفحات -->
+<div id="pages">
+
+<div class="page" id="p1"><div class="typing" id="t1"></div><br><button onclick="nextPage()">Next ➡️</button></div>
+<div class="page" id="p2"><div class="typing" id="t2"></div><br><button onclick="nextPage()">Next ➡️</button></div>
+<div class="page" id="p3"><div class="typing" id="t3"></div><br><button onclick="nextPage()">Next ➡️</button></div>
+
+</div>
+
+<script>
+let current = 1;
+
+function checkPass(){
+    if(document.getElementById("pass").value === "كوين"){
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("p1").classList.add("active");
+        startTyping();
+    } else {
+        alert("غلط 😏");
+    }
+}
+
+function nextPage(){
+    document.getElementById("p"+current).classList.remove("active");
+    current++;
+    document.getElementById("p"+current).classList.add("active");
+}
+
+/* كتابة تدريجية */
+function typeText(id,text,speed=45){
+    let i=0;
+    function t(){
+        if(i<text.length){
+            document.getElementById(id).innerHTML += text[i];
+            i++;
+            setTimeout(t,speed);
+        }
+    }
+    t();
+}
+
+/* النصوص حقك */
+function startTyping(){
+
+typeText("t1","كل عااام وانتي بخيرر كوينتي 💖\nاليوم يوم الاربع يوم الي انولدتي فيههه\nاحلا يوم بالدنيا.");
+
+setTimeout(()=>typeText("t2","كل يوم اربع وانتي بخير يا أرق و احن بنت.\nبصراحة حضورك يغير الجو بشكل واضح."),3000);
+
+setTimeout(()=>typeText("t3","و أكثر بنت دلوعه و كوين شفتها بحياتي.\nهذا بس تذكير بسيط إن اليوم مميز."),6000);
+
+}
+
+/* قلوب */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart-bg";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(2+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},400);
+
+/* نجوم */
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="star";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),6000);
+},600);
+
+</script>
+
+</body>
+</html>
